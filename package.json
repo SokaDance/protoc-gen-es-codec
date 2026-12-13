@@ -2,6 +2,7 @@
   "name": "protoc-gen-es-codec",
   "version": "0.1.0",
   "description": "protoc plugin: decoders and encoders unrolled per message for the messages of protoc-gen-es",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "bin": {

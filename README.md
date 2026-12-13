@@ -53,3 +53,7 @@ npm test          # test/testdata: every construct, against protobuf-es, on rand
 
 The tests need `protoc` in the path. They generate the bindings and the codecs of `test/testdata`,
 compile them in strict mode, then compare each codec with `fromBinary` and `toBinary`.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
