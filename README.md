@@ -31,6 +31,12 @@ npm install --save-dev @sokadance/protoc-gen-es-codec
 GitHub Packages asks for a token to install, even for a public package: a personal access token
 with `read:packages`, as `//npm.pkg.github.com/:_authToken=...` in the `.npmrc` of the user.
 
+Without a token, npm installs it from this repository, at a tag, and builds it:
+
+```sh
+npm install --save-dev github:SokaDance/protoc-gen-es-codec#v0.1.1
+```
+
 ## Use
 
 ```sh
