@@ -15,7 +15,7 @@
     "build": "tsc -p tsconfig.json",
     "generate": "node test/generate.mjs",
     "test": "npm run build && node test/generate.mjs && node --test test/fixture.test.mjs",
-    "prepare": "npm run build"
+    "prepack": "npm run build"
   },
   "engines": {
     "node": ">=20"
