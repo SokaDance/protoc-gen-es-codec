@@ -1,5 +1,5 @@
 {
-  "name": "protoc-gen-es-codec",
+  "name": "@sokadance/protoc-gen-es-codec",
   "version": "0.1.1",
   "description": "protoc plugin: decoders and encoders unrolled per message for the messages of protoc-gen-es",
   "license": "MIT",

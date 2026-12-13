@@ -20,7 +20,7 @@ one function per message with a switch on the tag, where protobuf-es calls a clo
 Next to `protoc-gen-es`:
 
 ```sh
-npm install --save-dev protoc-gen-es-codec
+npm install --save-dev @sokadance/protoc-gen-es-codec
 ```
 
 ## Use
