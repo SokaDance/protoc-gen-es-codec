@@ -15,16 +15,31 @@ The messages are the ones of protobuf-es: `decodeM` returns what `fromBinary(MSc
 `encodeM` writes what `toBinary(MSchema, message)` writes, byte for byte. The gain is in the code:
 one function per message with a switch on the tag, where protobuf-es calls a closure per field.
 
+## Install
+
+The package is on GitHub Packages. Tell npm where the scope is, in `.npmrc`, then install it next to
+`protoc-gen-es`:
+
+```
+@sokadance:registry=https://npm.pkg.github.com
+```
+
+```sh
+npm install --save-dev @sokadance/protoc-gen-es-codec
+```
+
+GitHub Packages asks for a token to install, even for a public package: a personal access token
+with `read:packages`, as `//npm.pkg.github.com/:_authToken=...` in the `.npmrc` of the user.
+
 ## Use
 
 ```sh
-protoc --plugin=protoc-gen-es-codec=<path>/bin/protoc-gen-es-codec \
+protoc --plugin=protoc-gen-es-codec=node_modules/.bin/protoc-gen-es-codec \
   --es-codec_out src --es-codec_opt target=ts,import_extension=js ...
 ```
 
-The options are the ones of `protoc-gen-es`; only `target=ts` is generated natively. The plugin is
-TypeScript run by Node as it is (22.18 or later), and needs `@bufbuild/protoplugin` in `node_modules`.
-On Windows, give protoc `bin\protoc-gen-es-codec.cmd` by its full path.
+The options are the ones of `protoc-gen-es`; only `target=ts` is generated natively. On Windows, give
+protoc `node_modules\.bin\protoc-gen-es-codec.cmd` by its full path.
 
 ## What is unrolled
 
@@ -45,14 +60,17 @@ The messages of proto3 files. The others go through protobuf-es, as a whole: the
 - `readUnknownFields: false` and `writeUnknownFields: false` are not offered: unknown fields are kept.
 - An encoder does not check that the message is of its type, and its errors do not name the field.
 
-## Tests
+## Development
 
 ```sh
 npm test          # test/testdata: every construct, against protobuf-es, on random messages
 ```
 
-The tests need `protoc` in the path. They generate the bindings and the codecs of `test/testdata`,
-compile them in strict mode, then compare each codec with `fromBinary` and `toBinary`.
+The tests need `protoc` in the path. They build the plugin, generate the bindings and the codecs of
+`test/testdata`, compile them in strict mode, then compare each codec with `fromBinary` and
+`toBinary`.
+
+A tag `v*` publishes the package, at the version of `package.json`.
 
 ## License
 

@@ -1,0 +1,34 @@
+name: publish
+
+# A tag v* publishes the package to GitHub Packages, at the version of package.json.
+on:
+    push:
+        tags:
+            - 'v*'
+
+permissions:
+    contents: read
+    packages: write
+
+jobs:
+    publish:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: 26
+                  registry-url: 'https://npm.pkg.github.com'
+                  scope: '@sokadance'
+            - uses: arduino/setup-protoc@v3
+              with:
+                  version: "33.x"
+                  repo-token: ${{ secrets.GITHUB_TOKEN }}
+            - run: npm ci
+            - name: The tag is the version of the package
+              run: test "v$(node -p "require('./package.json').version")" = "${{ github.ref_name }}"
+            - run: npm test
+            # npm requires a dist-tag to publish a prerelease (tags like v1.0.0-alpha.1)
+            - run: npm publish ${{ contains(github.ref_name, '-') && '--tag next' || '' }}
+              env:
+                  NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

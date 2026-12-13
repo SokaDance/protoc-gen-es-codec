@@ -22,7 +22,6 @@ jobs:
             fail-fast: false
             matrix:
                 os: [ubuntu-latest]
-                # 22 is the oldest Node that runs the plugin, TypeScript, as it is
                 node: [22, 24, 26]
                 include:
                     # the .cmd launcher of the plugin

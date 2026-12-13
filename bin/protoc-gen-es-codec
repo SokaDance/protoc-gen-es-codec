@@ -1,5 +1,5 @@
 #!/usr/bin/env node
 import { runNodeJs } from "@bufbuild/protoplugin"
-import { plugin } from "../src/plugin.ts"
+import { plugin } from "../dist/plugin.js"
 
 runNodeJs(plugin)
