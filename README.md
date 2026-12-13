@@ -17,19 +17,11 @@ one function per message with a switch on the tag, where protobuf-es calls a clo
 
 ## Install
 
-The package is on GitHub Packages. Tell npm where the scope is, in `.npmrc`, then install it next to
-`protoc-gen-es`:
-
-```
-@sokadance:registry=https://npm.pkg.github.com
-```
+Next to `protoc-gen-es`:
 
 ```sh
-npm install --save-dev @sokadance/protoc-gen-es-codec
+npm install --save-dev protoc-gen-es-codec
 ```
-
-GitHub Packages asks for a token to install, even for a public package: a personal access token
-with `read:packages`, as `//npm.pkg.github.com/:_authToken=...` in the `.npmrc` of the user.
 
 ## Use
 
@@ -70,7 +62,7 @@ The tests need `protoc` in the path. They build the plugin, generate the binding
 `test/testdata`, compile them in strict mode, then compare each codec with `fromBinary` and
 `toBinary`.
 
-A tag `v*` publishes the package, at the version of `package.json`.
+`npm publish` publishes the package to npm, after the tests.
 
 ## License
 

@@ -1,6 +1,6 @@
 {
-  "name": "@sokadance/protoc-gen-es-codec",
-  "version": "0.1.0",
+  "name": "protoc-gen-es-codec",
+  "version": "0.1.1",
   "description": "protoc plugin: decoders and encoders unrolled per message for the messages of protoc-gen-es",
   "license": "MIT",
   "type": "module",
@@ -15,7 +15,8 @@
     "build": "tsc -p tsconfig.json",
     "generate": "node test/generate.mjs",
     "test": "npm run build && node test/generate.mjs && node --test test/fixture.test.mjs",
-    "prepack": "npm run build"
+    "prepack": "npm run build",
+    "prepublishOnly": "npm test"
   },
   "engines": {
     "node": ">=20"
@@ -25,7 +26,8 @@
     "url": "git+https://github.com/SokaDance/protoc-gen-es-codec.git"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
   },
   "dependencies": {
     "@bufbuild/protobuf": "^2.16.0",
