@@ -1,0 +1,19 @@
+// proto2: left to protobuf-es
+syntax = "proto2";
+
+package codec.test.legacy;
+
+enum LegacyEnum {
+  LEGACY_A = 1;
+  LEGACY_B = 2;
+}
+
+message Legacy {
+  required int32      id   = 1;
+  optional string     name = 2 [default = "x"];
+  optional group Data = 3 {
+    optional int32 v = 1;
+  }
+  optional LegacyEnum e    = 4;
+  repeated int32      nums = 5;
+}

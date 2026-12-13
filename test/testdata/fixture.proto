@@ -1,0 +1,175 @@
+// Every construct the generator unrolls, and the ones it leaves to protobuf-es.
+syntax = "proto3";
+
+package codec.test;
+
+import "google/protobuf/struct.proto";
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/wrappers.proto";
+import "legacy.proto";
+import "other.proto";
+
+enum Color {
+  COLOR_UNSPECIFIED = 0;
+  COLOR_RED         = 1;
+  COLOR_BLUE        = 5;
+}
+
+message Scalars {
+  double   f_double          = 1;
+  float    f_float           = 2;
+  int32    f_int32           = 3;
+  int64    f_int64           = 4;
+  uint32   f_uint32          = 5;
+  uint64   f_uint64          = 6;
+  sint32   f_sint32          = 7;
+  sint64   f_sint64          = 8;
+  fixed32  f_fixed32         = 9;
+  fixed64  f_fixed64         = 10;
+  sfixed32 f_sfixed32        = 11;
+  sfixed64 f_sfixed64        = 12;
+  bool     f_bool            = 13;
+  string   f_string          = 14;
+  bytes    f_bytes           = 15;
+  Color    f_enum            = 16;
+  int64    f_int64_string    = 17 [jstype = JS_STRING];
+  fixed64  f_fixed64_string  = 18 [jstype = JS_STRING];
+  sint64   f_sint64_string   = 19 [jstype = JS_STRING];
+}
+
+message Optionals {
+  optional double  f_double  = 1;
+  optional float   f_float   = 2;
+  optional int32   f_int32   = 3;
+  optional int64   f_int64   = 4;
+  optional uint64  f_uint64  = 5 [jstype = JS_STRING];
+  optional bool    f_bool    = 6;
+  optional string  f_string  = 7;
+  optional bytes   f_bytes   = 8;
+  optional Color   f_enum    = 9;
+  optional Scalars f_message = 10;
+}
+
+message Lists {
+  repeated double   f_double       = 1;
+  repeated float    f_float        = 2;
+  repeated int32    f_int32        = 3;
+  repeated int64    f_int64        = 4;
+  repeated uint32   f_uint32       = 5;
+  repeated uint64   f_uint64       = 6;
+  repeated sint32   f_sint32       = 7;
+  repeated sint64   f_sint64       = 8;
+  repeated fixed32  f_fixed32      = 9;
+  repeated fixed64  f_fixed64      = 10;
+  repeated sfixed32 f_sfixed32     = 11;
+  repeated sfixed64 f_sfixed64     = 12;
+  repeated bool     f_bool         = 13;
+  repeated string   f_string       = 14;
+  repeated bytes    f_bytes        = 15;
+  repeated Color    f_enum         = 16;
+  repeated int64    f_int64_string = 17 [jstype = JS_STRING];
+  repeated Scalars  f_message      = 18;
+  repeated int32    f_unpacked     = 19 [packed = false];
+  repeated Color    f_enum_unpacked = 20 [packed = false];
+}
+
+message Maps {
+  map<string, string>                    strings    = 1;
+  map<int32, Scalars>                    messages   = 2;
+  map<bool, Color>                       enums      = 3;
+  map<int64, bytes>                      bytes      = 4;
+  map<uint64, double>                    doubles    = 5;
+  map<sint32, int64>                     longs      = 6;
+  map<fixed32, codec.test.other.Other>   others     = 7;
+  map<string, google.protobuf.Timestamp> times      = 8;
+  map<sfixed64, Wrapped>                 wrapped    = 9;
+  map<uint32, bool>                      bools      = 10;
+}
+
+// The fields of a oneof apart, and between the ones of another
+message Oneofs {
+  int32 before = 1;
+  oneof choice {
+    string                     text    = 2;
+    Scalars                    scalars = 5;
+    Color                      color   = 6;
+    bytes                      data    = 9;
+    codec.test.other.Other     other   = 10;
+    google.protobuf.Int32Value wrapped = 11;
+    codec.test.legacy.Legacy   legacy  = 12;
+    int64                      long    = 13;
+  }
+  int32 between = 3;
+  oneof second {
+    bool   flag   = 4;
+    Oneofs nested = 7;
+  }
+}
+
+message Tree {
+  string            name     = 1;
+  repeated Tree     children = 2;
+  Tree              left     = 3;
+  map<string, Tree> named    = 4;
+}
+
+message Outer {
+  message Inner {
+    message Deep {
+      string s = 1;
+    }
+    int32 x    = 1;
+    Deep  deep = 2;
+  }
+  enum Kind {
+    KIND_A = 0;
+    KIND_B = 1;
+  }
+  Inner inner = 1;
+  Kind  kind  = 2;
+}
+
+// Messages of other files: with a codec (other.proto), left to protobuf-es (legacy.proto), and of a
+// file that is not generated (timestamp.proto)
+message External {
+  codec.test.other.Other             other    = 1;
+  repeated codec.test.other.Other    others   = 2;
+  codec.test.legacy.Legacy           legacy   = 3;
+  repeated codec.test.legacy.Legacy  legacies = 4;
+  google.protobuf.Timestamp          time     = 5;
+  repeated google.protobuf.Timestamp times    = 6;
+  // a message of the same name as one of this file
+  codec.test.other.Tree              tree     = 7;
+}
+
+// Left to protobuf-es: a wrapper field is held as its value
+message Wrapped {
+  google.protobuf.StringValue name = 1;
+  int32                       x    = 2;
+}
+
+// Left to protobuf-es: a Struct field is held as a JSON object
+message WithStruct {
+  google.protobuf.Struct data = 1;
+}
+
+// Unrolled, with fields left to protobuf-es
+message Holder {
+  Wrapped          wrapped     = 1;
+  WithStruct       with_struct = 2;
+  repeated Wrapped all         = 3;
+}
+
+message Empty {}
+
+// Names that are not the ones of the properties
+message Names {
+  string class       = 1;
+  int32  constructor = 2;
+  bool   to_string   = 3;
+  string value_of    = 4;
+  oneof  function {
+    string new    = 5;
+    int32  delete = 6;
+  }
+}

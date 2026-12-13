@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package codec.test.other;
+
+message Other {
+  string id   = 1;
+  int64  n    = 2;
+  Other  next = 3;
+}
+
+message Tree {
+  int32 depth = 1;
+}

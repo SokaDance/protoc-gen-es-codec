@@ -1,0 +1,33 @@
+{
+  "name": "protoc-gen-es-codec",
+  "version": "0.1.0",
+  "description": "protoc plugin: decoders and encoders unrolled per message for the messages of protoc-gen-es",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "protoc-gen-es-codec": "bin/protoc-gen-es-codec"
+  },
+  "files": [
+    "bin",
+    "src"
+  ],
+  "scripts": {
+    "generate": "node test/generate.mjs",
+    "test": "node test/generate.mjs && node --test test/fixture.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SokaDance/protoc-gen-es-codec.git"
+  },
+  "dependencies": {
+    "@bufbuild/protobuf": "^2.16.0",
+    "@bufbuild/protoplugin": "^2.16.0"
+  },
+  "devDependencies": {
+    "@bufbuild/protoc-gen-es": "^2.16.0",
+    "typescript": "^7.0.2"
+  }
+}
